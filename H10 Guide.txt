@@ -1,53 +1,55 @@
-H10  /  Quiet
-Apple silicon  •  macOS 15 or later
+H10  /  Quiet                                      Apple silicon · macOS 15+
 
-1. Stop the old Quiet script first if it is still running. In its Terminal
-   window, press Control-C. This avoids running two wallpaper players.
-2. In Finder, drag H10.app to Applications and double-click it.
-3. Look for H10 near the clock. It starts the included Quiet wallpaper
-   on one display. There is no Dock icon or separate player window.
-4. Show the desktop and select H10 → Check playback… for a four-second
-   check of the playhead, video layer and CPU use of the H10 process.
-   H10 → Quit H10 reveals the wallpaper macOS was already using.
+H10 plays a silent wallpaper on the unlocked desktop. It leaves the system
+wallpaper and lock screen alone. This is an unofficial Cyberpunk 2077 fan
+work. CD PROJEKT RED has not approved or endorsed it.
 
-Opening a personal build
+INSTALL
 
-H10 is ad hoc signed. It has no Apple Developer ID or notarization. macOS
-may block the first launch. Inspect the companion source if you are unsure.
-If you trust the app and your Mac allows it, Apple documents how to open
-this one app under System Settings → Privacy & Security → Open Anyway.
-https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac
+Download the ZIP and SHA256SUMS from the release page.
+https://github.com/bn4t/h10-wallpaper/releases/tag/v1.0
 
-No security setting needs to be turned off. If macOS reports a damaged file
-or malware, stop and verify your download. A native build from source is
-also available in the separate H10-Renderer folder.
+In Terminal, from the download folder, check the archive before unzipping.
 
-Battery and picture
+    shasum -a 256 -c SHA256SUMS
 
-• Efficient is the default. It uses 1728 × 1080 at 30 fps on any supply.
-• Automatic uses Efficient on battery and Smooth while on AC power.
-• Smooth uses 3456 × 2160 at 60 fps. Both movies loop every 60 seconds.
-• Pause on battery keeps the current frame still while unplugged.
-• Pause when covered relies on the visibility macOS reports. Turn this off
-  if H10 says Desktop covered while you can still see the wallpaper.
-• Low Power Mode, serious heat, display sleep or an inactive session pause
-  the video. A manual pause lasts until you resume or relaunch H10.
+After extracting, verify the app in the folder containing H10.app.
+
+    codesign --verify --deep --strict --verbose=2 H10.app
+
+This personal build has an ad hoc signature. Apple has not verified the
+developer or notarized the app. Only open it if you trust the source.
+If macOS reports a damaged file or malicious software, stop. Leave the
+system security settings enabled. Apple explains first-launch alerts here.
+https://support.apple.com/guide/mac-help/mh40616/mac
+
+Move H10.app to Applications and open it. Look for H10 near the clock.
+There is no Dock icon. Quit other wallpaper players before starting H10.
+
+PLAYBACK AND BATTERY
+
+• Efficient plays the 1728 × 1080 loop at 30 fps on either power source.
+• Smooth plays the 3456 × 2160 loop at 60 fps.
+• Automatic selects Efficient on battery and Smooth while plugged in.
+• Pause on battery freezes the picture when you unplug, in every mode.
+• Pause when covered uses the desktop visibility reported by macOS.
+• Low Power Mode, high thermal pressure, display sleep and an inactive
+  session pause playback. A manual pause lasts until resume or relaunch.
 • Prefer built-in display falls back to the primary display when the lid
-  is closed. Uncheck it to follow your primary display everywhere.
-• Choose local video… opens a silent, session-only MP4, M4V or MOV.
-  Return to Quiet brings back the built-in quality options.
+  is closed. Uncheck it to follow the primary display instead.
+• Choose local video… plays a silent MP4, MOV or M4V for this session.
+  Return to Quiet restores the bundled loops and quality settings.
 
-The app is sandboxed. It asks for read-only access to files you select.
-It has no network entitlement and needs no screen recording, accessibility
-or admin permissions to play the wallpaper.
+IF THE SCENE LOOKS STILL
 
-H10 works on the unlocked desktop. It leaves your system wallpaper and
-lock screen alone. It remembers quality, power and display preferences.
-It does not register itself at login, send telemetry or need a subscription.
-To start it automatically, use System Settings → General → Login Items
-& Extensions. Add H10 under Open at Login if that is your preference.
-To remove it, quit H10 and move the app to Trash.
+Show the desktop and read the status at the top of the H10 menu.
+Check playback… takes about four seconds. The reported CPU use covers
+only the H10 process. If H10 says Desktop covered while the wallpaper
+is visible, try turning off Pause when covered.
 
-This personal build was cross-compiled in Linux. Its Blood controller and
-ARM64 code were exercised with simulated system services. Launch, Finder
-visibility and actual power use still need verification on a real Mac.
+LOGIN AND REMOVAL
+
+To open H10 at login, go to System Settings → General → Login Items &
+Extensions. Under Open at Login, add the installed copy of H10.app.
+To remove H10, remove its login item, choose Quit H10, and move the
+app to Trash. Quitting immediately reveals your regular wallpaper.

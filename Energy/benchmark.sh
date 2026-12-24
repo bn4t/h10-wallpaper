@@ -7,7 +7,7 @@ umask 077
 cd "$(dirname "$0")/.."
 kit=$PWD
 die() { echo "$*" >&2; exit 1; }
-[[ "$(uname -s)" == Darwin ]] || die 'This requires the MacBook. Choose Work in → This computer in a new Codex chat.'
+[[ "$(uname -s)" == Darwin ]] || die 'Run this test locally on a MacBook.'
 [[ $# -eq 1 && -d "$1" ]] || die 'Pass the path to the installed H10.app.'
 app=$(cd "$1" && pwd -P)
 [[ "$app" == "$HOME/Applications/H10.app" || "$app" == /Applications/H10.app ]] || die 'Use the installed copy in ~/Applications or /Applications.'
@@ -19,7 +19,7 @@ session() { /usr/bin/osascript -l JavaScript "$kit/Energy/session.js" "$@" ; }
 power_check() {
     local status
     status=$(session power)
-    [[ "$status" == ready ]] || die "Cannot measure active playback ($status). Leave settings unchanged and discuss with the owner."
+    [[ "$status" == ready ]] || die "Cannot measure active playback ($status). Wait until the Mac can play on battery."
 }
 read_power() {
     /usr/sbin/ioreg -r -c AppleSmartBattery -d 1 -w 0 |
@@ -39,7 +39,7 @@ launch_h10() {
     local found i
     check_instance
     # Standard user-default argument domain. No writes to H10 preferences.
-    /usr/bin/open -g "$app" --args -PlaybackPreferences "$1" || die 'Launch failed. Review the Finder launch prompt.'
+    /usr/bin/open -g "$app" --args -PlaybackPreferences "$1" || die 'Launch failed. Check for a macOS launch alert.'
     for ((i=0; i<20; i++)); do
         found=$(session find "$app")
         if [[ "$found" =~ ^[1-9][0-9]*$ ]]; then owned=$found; return 0; fi
@@ -100,7 +100,7 @@ for mode in Off Efficient Smooth Off Smooth Efficient Off; do
     done
     power_check
     check_instance
-    quit_own_h10 || die 'The analyzer has stopped.'
+    quit_own_h10 || die 'The test stopped because H10 did not quit.'
 done
 /usr/bin/awk -f "$kit/Energy/summary.awk" "$report" >"$run/summary.txt"
 /bin/cat "$run/summary.txt"

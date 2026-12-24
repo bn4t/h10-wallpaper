@@ -1,0 +1,5 @@
+# Line ending conversion would invalidate the sealed bundle.
+H10.app/** -text
+*.sh text eol=lf
+*.awk text eol=lf
+*.js text eol=lf
