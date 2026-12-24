@@ -2,9 +2,12 @@
 
 A silent, one-minute loop of the view from V’s apartment in *Cyberpunk 2077*. H10 plays it behind your desktop icons on one Mac display. Quit from the menu bar to reveal your usual wallpaper.
 
-![Night City seen through the apartment window](H10.app/Contents/Resources/Banner.jpg)
-
 **[Download H10 1.0.1 for Mac](https://github.com/bn4t/h10-wallpaper/releases/download/v1.0.1/H10-1.0.1-arm64.zip)** · [Release notes and checksums](https://github.com/bn4t/h10-wallpaper/releases/tag/v1.0.1) · Apple silicon · macOS 15 or later
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="H10.app/Contents/Resources/Still.jpg">
+  <img src="docs/quiet.gif" width="960" alt="A ceiling fan turns in V’s apartment as a neon billboard scrolls outside the window in Night City.">
+</picture>
 
 This is an unofficial fan work. CD PROJEKT RED has not approved or endorsed it. See the [fan content guidelines](https://www.cdprojektred.com/en/fan-content).
 
