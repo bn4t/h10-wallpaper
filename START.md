@@ -6,7 +6,7 @@ This optional MacBook test measures how the whole Mac’s discharge changes whil
 
 ## Prepare
 
-1. [Install and verify H10 1.0](README.md#verify-the-download) in your own Applications folder or in `/Applications`. Download the repository for the [Energy scripts](Energy/) if you installed just the app.
+1. [Install and verify H10 1.0 or 1.0.1](README.md#verify-the-download) in your own Applications folder or in `/Applications`. Download the repository for the [Energy scripts](Energy/) if you installed just the app.
 2. Unplug power and powered docks. Keep the display awake, the desktop visible and brightness steady. Avoid calls, other videos, file transfers and CPU-intensive tasks.
 3. Check playback on battery with **Pause on battery** unchecked. Note your usual settings first. Low Power Mode, thermal pressure or a covered desktop can pause playback. Check both modes, return to Quiet if using a custom video, then quit H10.
 
