@@ -13,7 +13,8 @@ function pair(title,i,j,   a,b,d) {
     printf "\n%s\n", title
     printf "  Whole Mac average    %.2f W\n", (watts[i]+watts[j])/2
     printf "  Two on-off changes   %+.2f W and %+.2f W\n", a,b
-    if (a<=0 || b<=0 || d<=spread || absval(a-b)>=d) {
+    if (!changes[1] || !changes[4] || !changes[7] || !changes[i] || !changes[j] ||
+        a<=0 || b<=0 || d<=spread || absval(a-b)>=d) {
         printf "  Inconclusive. Average difference %+.2f W. Repeat under steadier conditions.\n",d
     } else {
         printf "  Estimated additional draw    %+.2f W\n",d
@@ -38,11 +39,12 @@ NR==1 {
         first[i]=$3
         if(i>1 && ($3-prevTime<29 || $3-prevTime>75)) invalid()
     } else {
+        if ($5!=prevVoltage || $6!=prevCurrent) changes[i]++
         dt=$3-prevTime
         if(dt<3 || dt>7) invalid()
         integral[i] += dt*(prevWatts+$7)/2
     }
-    last[i]=$3;prevTime=$3;prevWatts=$7
+    last[i]=$3;prevTime=$3;prevWatts=$7;prevVoltage=$5;prevCurrent=$6
 }
 END {
     if(bad || NR!=176) { print "Incomplete or inconsistent measurements. No estimate.";exit 2 }
@@ -58,10 +60,13 @@ END {
     print "H10  /  MacBook battery test"
     printf "Battery signal  %s   |   7 windows of about 120 seconds each\n",signal
     printf "H10 off    %.2f W, %.2f W, %.2f W    |    range %.2f W\n",watts[1],watts[4],watts[7],spread
+    printf "Voltage or current changes across each phase (24 intervals)  "
+    for(i=1;i<=7;i++) printf "%d%s",changes[i]+0,(i==7 ? "\n" : ", ")
+    print "Repeated readings can reflect slow battery sensor updates."
     pair("Efficient  /  30 fps",2,6)
     pair("Smooth  /  60 fps",3,5)
     print "\nThese are whole-device comparisons. Confirm that both videos moved as intended."
     print "Pauses, brightness changes or other workloads invalidate the comparison."
-    print "Inconclusive means the repeats disagreed, were nonpositive or were small relative to baseline drift."
+    print "Flat readings, inconsistent repeats or baseline drift can make the test inconclusive."
     if(signal=="Amperage") print "The battery reports averaged current. Sensor lag may soften short-term differences."
 }
