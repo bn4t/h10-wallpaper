@@ -1,0 +1,53 @@
+H10  /  Quiet
+Apple silicon  •  macOS 15 or later
+
+1. Stop the old Quiet script first if it is still running. In its Terminal
+   window, press Control-C. This avoids running two wallpaper players.
+2. In Finder, drag H10.app to Applications and double-click it.
+3. Look for H10 near the clock. It starts the included Quiet wallpaper
+   on one display. There is no Dock icon or separate player window.
+4. Show the desktop and select H10 → Check playback… for a four-second
+   check of the playhead, video layer and CPU use of the H10 process.
+   H10 → Quit H10 reveals the wallpaper macOS was already using.
+
+Opening a personal build
+
+H10 is ad hoc signed. It has no Apple Developer ID or notarization. macOS
+may block the first launch. Inspect the companion source if you are unsure.
+If you trust the app and your Mac allows it, Apple documents how to open
+this one app under System Settings → Privacy & Security → Open Anyway.
+https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac
+
+No security setting needs to be turned off. If macOS reports a damaged file
+or malware, stop and verify your download. A native build from source is
+also available in the separate H10-Renderer folder.
+
+Battery and picture
+
+• Efficient is the default. It uses 1728 × 1080 at 30 fps on any supply.
+• Automatic uses Efficient on battery and Smooth while on AC power.
+• Smooth uses 3456 × 2160 at 60 fps. Both movies loop every 60 seconds.
+• Pause on battery keeps the current frame still while unplugged.
+• Pause when covered relies on the visibility macOS reports. Turn this off
+  if H10 says Desktop covered while you can still see the wallpaper.
+• Low Power Mode, serious heat, display sleep or an inactive session pause
+  the video. A manual pause lasts until you resume or relaunch H10.
+• Prefer built-in display falls back to the primary display when the lid
+  is closed. Uncheck it to follow your primary display everywhere.
+• Choose local video… opens a silent, session-only MP4, M4V or MOV.
+  Return to Quiet brings back the built-in quality options.
+
+The app is sandboxed. It asks for read-only access to files you select.
+It has no network entitlement and needs no screen recording, accessibility
+or admin permissions to play the wallpaper.
+
+H10 works on the unlocked desktop. It leaves your system wallpaper and
+lock screen alone. It remembers quality, power and display preferences.
+It does not register itself at login, send telemetry or need a subscription.
+To start it automatically, use System Settings → General → Login Items
+& Extensions. Add H10 under Open at Login if that is your preference.
+To remove it, quit H10 and move the app to Trash.
+
+This personal build was cross-compiled in Linux. Its Blood controller and
+ARM64 code were exercised with simulated system services. Launch, Finder
+visibility and actual power use still need verification on a real Mac.
