@@ -11,9 +11,13 @@ die() { echo "$*" >&2; exit 1; }
 [[ $# -eq 1 && -d "$1" ]] || die 'Pass the path to the installed H10.app.'
 app=$(cd "$1" && pwd -P)
 [[ "$app" == "$HOME/Applications/H10.app" || "$app" == /Applications/H10.app ]] || die 'Use the installed copy in ~/Applications or /Applications.'
-expected=fdf075ea71ffffd209e4e0f45f0f4b9d676feee389df80072157481ef45de4bc
+# Each signed app revision has its own executable digest, including the signature.
 actual=$(/usr/bin/shasum -a 256 "$app/Contents/MacOS/H10" | /usr/bin/awk '{print $1}')
-[[ "$actual" == "$expected" ]] || die 'This is not the supplied H10 1.0 executable. Inspect it before testing.'
+case "$actual" in
+    fdf075ea71ffffd209e4e0f45f0f4b9d676feee389df80072157481ef45de4bc) ;; # 1.0
+    217de2449a87e4fe29f61867caedc62ca39f05a9d2bf4e88e4e06e389958c54d) ;; # 1.0.1
+    *) die 'Unknown H10 executable. Verify the release before testing.' ;;
+esac
 /usr/bin/codesign --verify --strict "$app" || die 'macOS could not verify this build. Do not run it.'
 session() { /usr/bin/osascript -l JavaScript "$kit/Energy/session.js" "$@" ; }
 power_check() {

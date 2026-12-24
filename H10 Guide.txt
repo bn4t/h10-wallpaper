@@ -7,7 +7,7 @@ work. CD PROJEKT RED has not approved or endorsed it.
 INSTALL
 
 Download the ZIP and SHA256SUMS from the release page.
-https://github.com/bn4t/h10-wallpaper/releases/tag/v1.0
+https://github.com/bn4t/h10-wallpaper/releases/tag/v1.0.1
 
 In Terminal, from the download folder, check the archive before unzipping.
 
@@ -23,6 +23,7 @@ If macOS reports a damaged file or malicious software, stop. Leave the
 system security settings enabled. Apple explains first-launch alerts here.
 https://support.apple.com/guide/mac-help/mh40616/mac
 
+If you already use H10, quit it before replacing the installed copy.
 Move H10.app to Applications and open it. Look for H10 near the clock.
 There is no Dock icon. Quit other wallpaper players before starting H10.
 
@@ -31,7 +32,11 @@ PLAYBACK AND BATTERY
 • Efficient plays the 1728 × 1080 loop at 30 fps on either power source.
 • Smooth plays the 3456 × 2160 loop at 60 fps.
 • Automatic selects Efficient on battery and Smooth while plugged in.
-• Pause on battery freezes the picture when you unplug, in every mode.
+• Pause on battery holds the last frame when you unplug. Select Automatic
+  or Smooth to play the 3456 × 2160 video on power and freeze it at that
+  resolution. Efficient holds a 1728 × 1080 frame.
+• When H10 starts already paused, it shows a 3456 × 2160 still from
+  the Smooth loop without starting either video.
 • Pause when covered uses the desktop visibility reported by macOS.
 • Low Power Mode, high thermal pressure, display sleep and an inactive
   session pause playback. A manual pause lasts until resume or relaunch.
